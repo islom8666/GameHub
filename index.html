@@ -903,7 +903,9 @@
         id: "gta5",
         title: "Grand Theft Auto V",
         cat: "action",
-        url: "https://v2.fiveplay.lol/game.html?mode=sandbox&cfg=1_3-russian",
+        url: "https://www.inxanitylabs.com/games/gta-v",
+        external: true,
+        heavy: true,
         noWrap: true,
         tag: { ru: "Экшен • Готовый профиль управления", uz: "Ekshn • Tayyor boshqaruv profili", en: "Action • Ready control profile" },
         glow: "rgba(34, 197, 94, 0.52)",
@@ -912,9 +914,11 @@
       },
       codmw: {
         id: "codmw",
-        title: "Call of Duty: Modern Warfare",
+        title: "Call of Duty: Modern Warfare 2",
         cat: "action",
-        tag: { ru: "Шутер • Геймпад и сенсор", uz: "Otishma • Geympad va sensor", en: "Shooter • Gamepad & touch" },
+        url: "https://www.inxanitylabs.com/games/modern-warfare-2",
+        external: true,
+        tag: { ru: "Шутер • Мультиплеер, для ПК", uz: "Otishma • Multiplayer, kompyuter uchun", en: "Shooter • Multiplayer, PC" },
         glow: "rgba(234, 179, 8, 0.52)",
         grad: "linear-gradient(145deg, #713f12, #09090b 75%)",
         img: "https://bnetcmsus-a.akamaihd.net/cms/blog_header/il/ILVRUV8OEP7N1779983217098.jpg"
@@ -923,11 +927,47 @@
         id: "nfsmw",
         title: "Need for Speed: Most Wanted",
         cat: "racing",
-        url: "https://web.nfsmwo.com/?utm_source=nfsmwo.com&utm_medium=hero&utm_campaign=mwo-website",
+        url: "https://www.inxanitylabs.com/games/nfs-most-wanted",
+        external: true,
+        heavy: true,
         tag: { ru: "Гонки • Геймпад и сенсор", uz: "Poyga • Geympad va sensor", en: "Racing • Gamepad & touch" },
         glow: "rgba(245, 158, 11, 0.55)",
         grad: "linear-gradient(145deg, #b45309, #170b06 75%)",
         img: "https://images.steamusercontent.com/ugc/17869980787976791722/DC87B2F388ABA1BCE7F16B41F90BB654B108B4AB/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false"
+      },
+      nfsc: {
+        id: "nfsc",
+        title: "Need for Speed: Carbon",
+        cat: "racing",
+        url: "https://nfscrb.xyz/",
+        external: true,
+        heavy: true,
+        tag: { ru: "Гонки • Онлайн в браузере", uz: "Poyga • Brauzerda onlayn", en: "Racing • Play in browser" },
+        glow: "rgba(225, 29, 72, 0.55)",
+        grad: "linear-gradient(145deg, #9f1239, #0b1120 75%)",
+        img: "img/nfs-carbon.jpg"
+      },
+      mcii: {
+        id: "mcii",
+        title: "Midnight Club II",
+        cat: "racing",
+        url: "https://mcii.online/",
+        external: true,
+        tag: { ru: "Гонки • Клавиатура и геймпад", uz: "Poyga • Klaviatura va geympad", en: "Racing • Keyboard & gamepad" },
+        glow: "rgba(249, 115, 22, 0.55)",
+        grad: "linear-gradient(145deg, #c2410c, #0b1120 75%)",
+        img: "img/midnight-club-2.jpg"
+      },
+      dmc3: {
+        id: "dmc3",
+        title: "Devil May Cry 3: Dante's Awakening",
+        cat: "action",
+        url: "https://bigpicture.playtab.fun/playing/dmc-3-dantes-awakening",
+        external: true,
+        tag: { ru: "Экшен", uz: "Ekshn", en: "Action" },
+        glow: "rgba(239, 68, 68, 0.55)",
+        grad: "linear-gradient(145deg, #991b1b, #0b1120 75%)",
+        img: "img/devil-may-cry-3.jpg"
       },
       mk: {
         id: "mk",
@@ -940,12 +980,15 @@
       },
       tekken: {
         id: "tekken",
-        title: "TEKKEN",
+        title: "TEKKEN 5",
         cat: "sport",
-        tag: { ru: "Файтинг • Готовый профиль управления", uz: "Jangari • Tayyor boshqaruv profili", en: "Fighting • Ready control profile" },
+        url: "https://tekken5.gamingretro.online/",
+        external: true,
+        heavy: true,
+        tag: { ru: "Файтинг • Геймпад и сенсор", uz: "Jangari • Geympad va sensor", en: "Fighting • Gamepad & touch" },
         glow: "rgba(239, 68, 68, 0.55)",
         grad: "linear-gradient(145deg, #7f1d1d, #082f49 75%)",
-        img: "https://i.ytimg.com/vi/-qrvnnvjAXE/sddefault.jpg?v=64109827"
+        img: "img/tekken5.jpg"
       },
       tekken3: {
         id: "tekken3",
@@ -1015,8 +1058,11 @@
 
     const HUB_GAMES = [
       GAMES_DB.gta5,
+      GAMES_DB.dmc3,
       GAMES_DB.codmw,
       GAMES_DB.nfsmw,
+      GAMES_DB.nfsc,
+      GAMES_DB.mcii,
       GAMES_DB.mk,
       GAMES_DB.tekken,
       GAMES_DB.tekken3,
