@@ -700,6 +700,80 @@
       }
     }
 
+    /* KATTA EKRAN (KOMPYUTER): plakatli to'r ko'rinishi */
+    @media (min-width: 1024px) {
+      body { background: radial-gradient(ellipse at 50% -10%, #1b2740 0%, #0d0f14 60%); }
+
+      .mobile-screen {
+        max-width: 1360px;
+        padding: 36px 48px 48px;
+        margin: 24px 0;
+        min-height: calc(100vh - 48px);
+        background: rgba(18, 20, 26, 0.72);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      .bg-watermark { display: none; }
+
+      /* Kirish ekrani: chapda matn va tugma, o'ngda plakatlar */
+      #screenWelcome.active {
+        display: grid;
+        grid-template-columns: minmax(380px, 5fr) 7fr;
+        grid-template-rows: auto auto;
+        column-gap: 56px;
+        align-items: center;
+        align-content: center;
+      }
+      #screenWelcome .header { grid-column: 1; grid-row: 1; text-align: left; align-self: end; }
+      #screenWelcome .title { font-size: 56px; line-height: 1.08; letter-spacing: -1.4px; }
+      #screenWelcome .subtitle { font-size: 15px; padding: 8px 18px; margin-bottom: 18px; }
+      #screenWelcome .games-grid-wrapper { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+      #screenWelcome .games-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      #screenWelcome .game-card { height: 210px; border-radius: 20px; padding: 0 14px 12px; }
+      #screenWelcome .game-card span.game-title { font-size: 12.5px; }
+      #screenWelcome .game-card:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(96,165,250,.7); }
+      #screenWelcome .bottom-card { grid-column: 1; grid-row: 2; align-self: start; margin-top: 28px; }
+
+      /* Asosiy menyu */
+      .hub-top { max-width: 760px; margin: 0 auto 28px; }
+      .hub-heading { font-size: 40px; letter-spacing: -1px; }
+      .hub-sub { font-size: 16px; margin-bottom: 22px; }
+      .marquee-box { margin: 0 0 26px; border-radius: 20px; }
+      .marquee-slide { width: 210px; height: 124px; }
+      .chips-row { gap: 10px; margin-bottom: 22px; }
+      .chip { padding: 10px 22px; font-size: 14px; }
+      .chip:hover { background: rgba(255,255,255,.1); }
+
+      .catalog-list {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .catalog-item {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        background: rgba(30, 33, 40, 0.92);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .catalog-item:hover {
+        transform: translateY(-5px);
+        border-color: rgba(96, 165, 250, 0.55);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      }
+      .catalog-main { flex-direction: column; align-items: stretch; gap: 0; flex: 1; }
+      .catalog-thumb { width: 100%; height: 0; padding-top: 62%; border: 0; border-radius: 0; }
+      .catalog-left { padding: 14px 16px 6px; gap: 5px; }
+      .catalog-title { font-size: 16px; white-space: normal; }
+      .catalog-tag { font-size: 12.5px; white-space: normal; }
+      .heavy-badge { font-size: 11px; padding: 2px 9px; margin-top: 6px; }
+      .play-pill { margin: 8px 16px 16px; justify-content: center; padding: 11px 0; font-size: 14px; border-radius: 12px; }
+    }
+
     /* FULLSCREEN PLAYER MODAL */
     #playerOverlay {
       display: none;
