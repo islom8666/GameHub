@@ -861,7 +861,7 @@
           <span class="hub-badge">topgamehub.uz</span>
         </div>
 
-        <h2 id="tHubHeading" class="hub-heading">Главное меню</h2>
+        <h2 id="tHubHeading" class="hub-heading">Компьютерные игры</h2>
         <p id="tHubSub" class="hub-sub">Выберите категорию или найдите нужную игру в каталоге</p>
 
         <!-- "ГЛАВНОЕ МЕНЮ" TAGIDA AYLANIB TURADIGAN RASMLAR -->
@@ -1100,8 +1100,9 @@
         startBtn: "Начать",
         welcomeMeta: "Переход в главное меню и каталог игр",
         searchPlaceholder: "Call of Duty: Modern Warfare...",
-        hubHeading: "Главное меню",
+        hubHeading: "Компьютерные игры",
         hubSub: "Выберите категорию или найдите нужную игру в каталоге",
+        hubSubMobile: "Лучше играть на компьютере через сайт",
         chipAll: "Все игры",
         chipRacing: "Гонки",
         chipAction: "Экшен / Шутер",
@@ -1120,8 +1121,9 @@
         startBtn: "Boshlash",
         welcomeMeta: "Asosiy menyu va o‘yinlar katalogiga o‘tish",
         searchPlaceholder: "Call of Duty: Modern Warfare...",
-        hubHeading: "Asosiy menyu",
+        hubHeading: "Kompyuter o‘yinlari",
         hubSub: "Kategoriyani tanlang yoki katalogdan kerakli o‘yinni toping",
+        hubSubMobile: "Iloji bo‘lsa kompyuterda sayt orqali o‘ynash kerak",
         chipAll: "Barcha o‘yinlar",
         chipRacing: "Poygalar",
         chipAction: "Ekshn / Otishma",
@@ -1140,8 +1142,9 @@
         startBtn: "Get Started",
         welcomeMeta: "Go to main menu and game catalog",
         searchPlaceholder: "Call of Duty: Modern Warfare...",
-        hubHeading: "Main Menu",
+        hubHeading: "PC Games",
         hubSub: "Choose a category or find the game you want in the catalog",
+        hubSubMobile: "Best played on a computer via the website",
         chipAll: "All games",
         chipRacing: "Racing",
         chipAction: "Action / Shooter",
@@ -1444,7 +1447,7 @@
       document.getElementById("tWelcomeMeta").textContent = t.welcomeMeta;
       if (searchInput) searchInput.placeholder = t.searchPlaceholder;
       document.getElementById("tHubHeading").textContent = t.hubHeading;
-      document.getElementById("tHubSub").textContent = t.hubSub;
+      document.getElementById("tHubSub").textContent = window.matchMedia("(max-width: 767px)").matches ? t.hubSubMobile : t.hubSub;
       document.getElementById("tChipAll").textContent = t.chipAll;
       document.getElementById("tChipRacing").textContent = t.chipRacing;
       document.getElementById("tChipAction").textContent = t.chipAction;
@@ -1503,6 +1506,7 @@
     renderGameCards();
     renderSpinningMarquee();
     applyLanguage("ru");
+    window.matchMedia("(max-width: 767px)").addEventListener("change", () => applyLanguage(currentLang));
   </script>
 </body>
 </html>
