@@ -582,6 +582,14 @@
       text-overflow: ellipsis;
     }
 
+    .warn-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.72); }
+    .warn-box { max-width: 380px; width: 100%; background: #12161f; border: 1px solid rgba(250,204,21,.45); border-radius: 18px; padding: 20px; color: #f1f5f9; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    .warn-box h3 { margin: 0 0 10px; font-size: 18px; color: #facc15; }
+    .warn-box p { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #cbd5e1; }
+    .warn-actions { display: flex; gap: 10px; }
+    .warn-actions button { flex: 1; padding: 12px; border-radius: 12px; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .warn-cancel { background: #1e293b; color: #e2e8f0; }
+    .warn-ok { background: #facc15; color: #111827; }
     .heavy-badge {
       display: inline-block;
       align-self: flex-start;
@@ -904,6 +912,11 @@
         title: "Grand Theft Auto V",
         cat: "action",
         url: "https://v2.fiveplay.lol/launcher.html",
+        warn: {
+          ru: "Это сторонний сайт, он не принадлежит TopGameHub. На нём могут быть реклама и предложения купить криптотокены или сделать пожертвование. Ничего не покупайте и не отправляйте деньги, не вводите личные данные и кошельки.",
+          uz: "Bu uchinchi tomon sayti, TopGameHub'ga tegishli emas. Unda reklama hamda kripto-token sotib olish yoki xayriya qilish takliflari bo‘lishi mumkin. Hech narsa sotib olmang, pul yubormang, shaxsiy ma’lumot va hamyon kiritmang.",
+          en: "This is a third-party site and does not belong to TopGameHub. It may show ads and offers to buy crypto tokens or donate. Do not buy anything, send money, or enter personal data or wallet details."
+        },
         external: true,
         heavy: true,
         noWrap: true,
@@ -1002,6 +1015,18 @@
         grad: "linear-gradient(145deg, #9a3412, #082f49 75%)",
         img: "img/tekken4.jpg"
       },
+      ufc: {
+        id: "ufc",
+        title: "UFC Throwdown",
+        cat: "sport",
+        url: "https://ufc2.gamingretro.online/",
+        external: true,
+        heavy: true,
+        tag: { ru: "Файтинг • Геймпад и сенсор", uz: "Jangari • Geympad va sensor", en: "Fighting • Gamepad & touch" },
+        glow: "rgba(59, 130, 246, 0.55)",
+        grad: "linear-gradient(145deg, #1e3a8a, #0b0f1a 75%)",
+        img: "img/ufc.jpg"
+      },
       tekken3: {
         id: "tekken3",
         title: "TEKKEN 3",
@@ -1081,6 +1106,7 @@
       GAMES_DB.mk,
       GAMES_DB.tekken,
       GAMES_DB.tekken4,
+      GAMES_DB.ufc,
       GAMES_DB.tekken3,
       GAMES_DB.nfsu,
       GAMES_DB.fifa16,
@@ -1256,7 +1282,50 @@
 
     // Ba'zi o'yin saytlari iframe ichida ochilishni taqiqlaydi ("refused to connect").
     // Ular uchun o'yin ob'ektiga `external: true` qo'yiladi va yangi tabda ochiladi.
+    const WARN_UI = {
+      ru: { title: "Внимание", ok: "Продолжить", cancel: "Отмена" },
+      uz: { title: "Ogohlantirish", ok: "Davom etish", cancel: "Bekor qilish" },
+      en: { title: "Warning", ok: "Continue", cancel: "Cancel" }
+    };
+
+    // O'yin ob'ektida `warn: {ru, uz, en}` bo'lsa, ochishdan oldin ogohlantirish ko'rsatiladi.
+    // Brauzer confirm() o'rniga o'z oynamiz: ilova ichidagi WebView confirm()ni bloklashi mumkin.
     function openGameExternal(game) {
+      if (game.warn) {
+        const ui = WARN_UI[currentLang] || WARN_UI.ru;
+        const overlay = document.createElement("div");
+        overlay.className = "warn-overlay";
+        const box = document.createElement("div");
+        box.className = "warn-box";
+        const h = document.createElement("h3");
+        h.textContent = "⚠️ " + ui.title;
+        const p = document.createElement("p");
+        p.textContent = game.warn[currentLang] || game.warn.ru;
+        const row = document.createElement("div");
+        row.className = "warn-actions";
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.className = "warn-cancel";
+        cancel.textContent = ui.cancel;
+        const ok = document.createElement("button");
+        ok.type = "button";
+        ok.className = "warn-ok";
+        ok.textContent = ui.ok;
+        cancel.addEventListener("click", () => overlay.remove());
+        ok.addEventListener("click", () => {
+          overlay.remove();
+          launchExternal(game);
+        });
+        row.append(cancel, ok);
+        box.append(h, p, row);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        return;
+      }
+      launchExternal(game);
+    }
+
+    function launchExternal(game) {
       let win = null;
       try {
         win = window.open(game.url, "_blank", "noopener");
