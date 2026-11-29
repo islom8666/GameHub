@@ -3,7 +3,7 @@ name: Check catalog
 on:
   push:
     branches: [ main ]
-    paths: [ 'index.html', 'tools/**' ]
+    paths: [ 'index.html', 'tools/**', 'bot/**' ]
   pull_request:
   schedule:
     - cron: '0 4 * * *'   # har kuni 09:00 (Toshkent) — havolalar hali ishlayaptimi
@@ -21,3 +21,5 @@ jobs:
         run: node tools/check.js
       - name: O'yin havolalari
         run: node tools/check.js --links
+      - name: Bot testlari
+        run: node tools/export-games.js && node bot/test.mjs
