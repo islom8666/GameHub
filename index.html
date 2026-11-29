@@ -989,6 +989,18 @@
 
   <script>
     const GAMES_DB = {
+      gtasa: {
+        id: "gtasa",
+        title: "Grand Theft Auto: San Andreas",
+        cat: "action",
+        url: "https://bigpicture.playtab.fun/playing/gta-san-andreas-enhanced",
+        external: true,
+        heavy: true,
+        tag: { ru: "Экшен • Открытый мир", uz: "Ekshn • Ochiq dunyo", en: "Action • Open world" },
+        glow: "rgba(245, 158, 11, 0.5)",
+        grad: "linear-gradient(145deg, #92400e, #0b1120 75%)",
+        img: "img/gta-sa.jpg"
+      },
       gta5: {
         id: "gta5",
         title: "Grand Theft Auto V",
@@ -1228,6 +1240,7 @@
 
     const HUB_GAMES = [
       GAMES_DB.gta5,
+      GAMES_DB.gtasa,
       GAMES_DB.dmc3,
       GAMES_DB.burnout3,
       GAMES_DB.black,
