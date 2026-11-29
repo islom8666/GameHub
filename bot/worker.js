@@ -12,8 +12,8 @@ const CATS = {
 
 const T = {
   uz: {
-    welcome: "👋 <b>TopGameHub</b>ga xush kelibsiz!\n\nKompyuter o'yinlarini brauzerda, yuklamasdan o'ynang. Toifani tanlang yoki o'yin nomini yozing.",
-    catalog: "📚 Katalog", search: "🔍 Qidirish", site: "🌐 Sayt", back: "⬅️ Orqaga", menu: "🏠 Menyu",
+    welcome: "👋 <b>TopGameHub</b>ga xush kelibsiz!\n\nKompyuter o'yinlarini brauzerda, yuklamasdan o'ynang. Pastdagi o'yinlarni varaqlang yoki nomini yozib qidiring.",
+    catalog: "📚 Katalog", list: "📋 Ro'yxat", search: "🔍 Qidirish", site: "🌐 Sayt", back: "⬅️ Orqaga", menu: "🏠 Menyu",
     play: "▶️ O'ynash", pickCat: "Toifani tanlang:", page: "Sahifa",
     searchHint: "🔍 O'yin nomini yozing, masalan: <i>tekken</i>",
     notFound: "😕 Hech narsa topilmadi. Boshqa nom bilan urinib ko'ring.",
@@ -23,8 +23,8 @@ const T = {
     help: "Buyruqlar:\n/start — menyu\n/catalog — katalog\n/search — qidirish"
   },
   ru: {
-    welcome: "👋 Добро пожаловать в <b>TopGameHub</b>!\n\nИграйте в компьютерные игры в браузере, без установки. Выберите категорию или напишите название игры.",
-    catalog: "📚 Каталог", search: "🔍 Поиск", site: "🌐 Сайт", back: "⬅️ Назад", menu: "🏠 Меню",
+    welcome: "👋 Добро пожаловать в <b>TopGameHub</b>!\n\nИграйте в компьютерные игры в браузере, без установки. Листайте игры ниже или напишите название для поиска.",
+    catalog: "📚 Каталог", list: "📋 Список", search: "🔍 Поиск", site: "🌐 Сайт", back: "⬅️ Назад", menu: "🏠 Меню",
     play: "▶️ Играть", pickCat: "Выберите категорию:", page: "Страница",
     searchHint: "🔍 Напишите название игры, например: <i>tekken</i>",
     notFound: "😕 Ничего не найдено. Попробуйте другое название.",
@@ -34,8 +34,8 @@ const T = {
     help: "Команды:\n/start — меню\n/catalog — каталог\n/search — поиск"
   },
   en: {
-    welcome: "👋 Welcome to <b>TopGameHub</b>!\n\nPlay PC games in your browser, no install. Pick a category or type a game name.",
-    catalog: "📚 Catalog", search: "🔍 Search", site: "🌐 Website", back: "⬅️ Back", menu: "🏠 Menu",
+    welcome: "👋 Welcome to <b>TopGameHub</b>!\n\nPlay PC games in your browser, no install. Browse the games below or type a name to search.",
+    catalog: "📚 Catalog", list: "📋 List", search: "🔍 Search", site: "🌐 Website", back: "⬅️ Back", menu: "🏠 Menu",
     play: "▶️ Play", pickCat: "Pick a category:", page: "Page",
     searchHint: "🔍 Type a game name, for example: <i>tekken</i>",
     notFound: "😕 Nothing found. Try another name.",
@@ -74,7 +74,6 @@ function mainMenu(l, site) {
     text: T[l].welcome,
     markup: {
       inline_keyboard: [
-        [{ text: T[l].catalog, callback_data: `c:${l}:all:0` }, { text: T[l].search, callback_data: `s:${l}` }],
         [{ text: T[l].site, web_app: { url: site } }],
         [
           { text: "🇺🇿 UZ", callback_data: "m:uz" },
@@ -103,24 +102,62 @@ function categoryScreen(l, games, cat, page) {
     callback_data: `c:${l}:${k}:0`
   }));
   rows.push(cats);
-  rows.push([{ text: T[l].menu, callback_data: `m:${l}` }]);
+  rows.push([{ text: T[l].menu, callback_data: `v:${l}:all:0` }]);
   const title = `${CATS[cat].emoji} <b>${esc(CATS[cat][l])}</b> · ${list.length}`;
   return { text: `${title}\n${T[l].pickCat}`, markup: { inline_keyboard: rows } };
 }
 
-function gameCard(l, g, backCat, backPage) {
+function cardText(l, g) {
   const lines = [`<b>${esc(g.title)}</b>`, esc((g.tag && (g.tag[l] || g.tag.en)) || "")];
   if (g.heavy) lines.push("", T[l].heavy);
   lines.push(T[l].pc);
   if (g.warn) lines.push("", `⚠️ ${esc(g.warn[l] || g.warn.en)}`);
   else lines.push("", `<i>${T[l].thirdParty}</i>`);
+  return lines.join("\n");
+}
+
+function gameCard(l, g, backCat, backPage) {
   return {
-    text: lines.join("\n"),
+    text: cardText(l, g),
     img: g.img,
     markup: {
       inline_keyboard: [
         [{ text: T[l].play, url: g.url }],
-        [{ text: T[l].back, callback_data: `c:${l}:${backCat}:${backPage}` }, { text: T[l].menu, callback_data: `m:${l}` }]
+        [{ text: T[l].back, callback_data: `c:${l}:${backCat}:${backPage}` }, { text: T[l].menu, callback_data: `v:${l}:all:0` }]
+      ]
+    }
+  };
+}
+
+// Rasmli "galereya": bitta xabar, ‹ › bilan o'yinlarni varaqlash (aylana tartibida)
+function gameView(l, games, cat, i, site) {
+  const c = CATS[cat] ? cat : "all";
+  const list = c === "all" ? games : games.filter((g) => g.cat === c);
+  if (!list.length) return categoryScreen(l, games, "all", 0);
+  const n = list.length;
+  const idx = ((i % n) + n) % n;
+  const g = list[idx];
+  const cats = ["all", "racing", "action", "sport"].map((k) => ({
+    text: (k === c ? "• " : "") + CATS[k].emoji,
+    callback_data: `v:${l}:${k}:0`
+  }));
+  return {
+    text: cardText(l, g),
+    img: g.img,
+    markup: {
+      inline_keyboard: [
+        [
+          { text: "‹", callback_data: `v:${l}:${c}:${idx - 1}` },
+          { text: `${idx + 1}/${n}`, callback_data: "noop" },
+          { text: "›", callback_data: `v:${l}:${c}:${idx + 1}` }
+        ],
+        [{ text: T[l].play, url: g.url }],
+        cats,
+        [
+          { text: T[l].list, callback_data: `c:${l}:${c}:0` },
+          { text: T[l].search, callback_data: `s:${l}` },
+          { text: "🌐", web_app: { url: site } }
+        ]
       ]
     }
   };
@@ -130,10 +167,10 @@ function searchResults(l, games, query) {
   const q = query.trim().toLowerCase();
   const hits = games.filter((g) => g.title.toLowerCase().includes(q)).slice(0, 8);
   if (!hits.length) {
-    return { text: T[l].notFound, markup: { inline_keyboard: [[{ text: T[l].menu, callback_data: `m:${l}` }]] } };
+    return { text: T[l].notFound, markup: { inline_keyboard: [[{ text: T[l].menu, callback_data: `v:${l}:all:0` }]] } };
   }
   const rows = hits.map((g) => [{ text: `${(CATS[g.cat] || CATS.all).emoji} ${g.title}`, callback_data: `g:${l}:${g.id}:all:0` }]);
-  rows.push([{ text: T[l].menu, callback_data: `m:${l}` }]);
+  rows.push([{ text: T[l].menu, callback_data: `v:${l}:all:0` }]);
   return { text: T[l].found, markup: { inline_keyboard: rows } };
 }
 
@@ -156,6 +193,12 @@ async function show(env, chatId, screen) {
   });
 }
 
+async function welcomeAndGallery(env, chatId, l, site, games) {
+  await show(env, chatId, mainMenu(l, site));
+  if (games.length) await show(env, chatId, gameView(l, games, "all", 0, site));
+  else await show(env, chatId, { text: T[l].empty });
+}
+
 async function onCallback(env, cq) {
   const data = String(cq.data || "");
   const chatId = cq.message && cq.message.chat.id;
@@ -166,15 +209,34 @@ async function onCallback(env, cq) {
   const l = T[l0] ? l0 : pickLang(cq.from && cq.from.language_code);
   const { site, games } = await loadCatalog(env);
 
+  if (kind === "m") {
+    await tg(env, "deleteMessage", { chat_id: chatId, message_id: cq.message.message_id }).catch(() => {});
+    return welcomeAndGallery(env, chatId, l, site, games);
+  }
+
   let screen;
-  if (kind === "m") screen = mainMenu(l, site);
-  else if (kind === "s") screen = { text: T[l].searchHint, markup: { inline_keyboard: [[{ text: T[l].menu, callback_data: `m:${l}` }]] } };
+  if (kind === "s") screen = { text: T[l].searchHint, markup: { inline_keyboard: [[{ text: T[l].menu, callback_data: `v:${l}:all:0` }]] } };
+  else if (kind === "v") screen = games.length ? gameView(l, games, a, parseInt(b, 10) || 0, site) : { text: T[l].empty };
   else if (kind === "c") screen = games.length ? categoryScreen(l, games, CATS[a] ? a : "all", parseInt(b, 10) || 0) : { text: T[l].empty };
   else if (kind === "g") {
     const g = games.find((x) => x.id === a);
     screen = g ? gameCard(l, g, CATS[b] ? b : "all", parseInt(c, 10) || 0) : categoryScreen(l, games, "all", 0);
   } else return;
 
+  // Galereyada rasmli xabarni joyida almashtiramiz (miltillamaydi); bo'lmasa eskisini o'chirib, yangisini yuboramiz
+  if (kind === "v" && screen.img && cq.message.photo) {
+    try {
+      await tg(env, "editMessageMedia", {
+        chat_id: chatId,
+        message_id: cq.message.message_id,
+        media: { type: "photo", media: screen.img, caption: screen.text, parse_mode: "HTML" },
+        reply_markup: screen.markup
+      });
+      return;
+    } catch {
+      /* rasm yuklanmadi yoki xabar o'zgarmadi: pastda oddiy yo'l bilan yuboramiz */
+    }
+  }
   // Eski xabarni olib tashlab, yangisini yuboramiz (rasmli va matnli xabarlar orasida o'tish uchun)
   await tg(env, "deleteMessage", { chat_id: chatId, message_id: cq.message.message_id }).catch(() => {});
   await show(env, chatId, screen);
@@ -187,8 +249,8 @@ async function onMessage(env, msg) {
   const l = pickLang(msg.from && msg.from.language_code);
   const { site, games } = await loadCatalog(env);
 
-  if (/^\/start\b/.test(text) || /^\/menu\b/.test(text)) return show(env, chatId, mainMenu(l, site));
-  if (/^\/catalog\b/.test(text)) return show(env, chatId, games.length ? categoryScreen(l, games, "all", 0) : { text: T[l].empty });
+  if (/^\/start\b/.test(text) || /^\/menu\b/.test(text)) return welcomeAndGallery(env, chatId, l, site, games);
+  if (/^\/catalog\b/.test(text)) return show(env, chatId, games.length ? gameView(l, games, "all", 0, site) : { text: T[l].empty });
   if (/^\/search\b/.test(text)) return show(env, chatId, { text: T[l].searchHint });
   if (/^\/help\b/.test(text)) return show(env, chatId, { text: T[l].help });
   if (text.startsWith("/")) return show(env, chatId, { text: T[l].help });

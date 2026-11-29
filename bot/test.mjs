@@ -20,14 +20,23 @@ const last = () => calls[calls.length - 1];
 const btns = (c) => c.body.reply_markup.inline_keyboard.flat();
 const games = JSON.parse(catalog).games;
 
-// 1) /start uzbekcha
+// 1) /start: avval salom xabari (til tugmalari), keyin darhol rasmli galereya; "Katalog" tugmasi yo'q
 await handleUpdate(env, { message: { chat: { id: 1 }, text: "/start", from: { language_code: "uz" } } });
-assert.equal(last().method, "sendMessage");
-assert.match(last().body.text, /xush kelibsiz/);
-assert.ok(btns(last()).some((b) => b.web_app && b.web_app.url === "https://topgamehub.uz"));
+assert.deepEqual(calls.map((c) => c.method), ["sendMessage", "sendPhoto"]);
+assert.match(calls[0].body.text, /xush kelibsiz/);
+assert.ok(calls[0].body.reply_markup.inline_keyboard.flat().some((b) => b.web_app && b.web_app.url === "https://topgamehub.uz"));
+assert.ok(!calls.flatMap((c) => (c.body.reply_markup ? c.body.reply_markup.inline_keyboard.flat() : [])).some((b) => /Katalog/.test(b.text)));
+assert.equal(calls[1].body.chat_id, 1);
+assert.ok(btns(calls[1]).some((b) => b.callback_data === "v:uz:all:1"));
 
-// 2) katalog va sahifalash; callback_data 64 baytdan oshmasin
-await handleUpdate(env, { message: { chat: { id: 1 }, text: "/catalog", from: { language_code: "ru" } } });
+// 1b) til tugmasi: eski xabarni o'chirib, shu tilda salom + galereya yuboradi
+calls.length = 0;
+await handleUpdate(env, { callback_query: { id: "q", from: {}, message: { chat: { id: 1 }, message_id: 3 }, data: "m:ru" } });
+assert.deepEqual(calls.map((c) => c.method), ["answerCallbackQuery", "deleteMessage", "sendMessage", "sendPhoto"]);
+assert.match(calls[2].body.text, /Добро пожаловать/);
+
+// 2) ro'yxat ko'rinishi va sahifalash; callback_data 64 baytdan oshmasin
+await handleUpdate(env, { callback_query: { id: "q", from: { language_code: "ru" }, message: { chat: { id: 1 }, message_id: 2 }, data: "c:ru:all:0" } });
 assert.match(last().body.text, /Все игры/);
 for (const b of btns(last())) if (b.callback_data) assert.ok(Buffer.byteLength(b.callback_data) <= 64, b.callback_data);
 const gameBtns = btns(last()).filter((b) => b.callback_data && b.callback_data.startsWith("g:"));
@@ -69,5 +78,21 @@ assert.equal(r.status, 200);
 calls.length = 0;
 await handleUpdate(env, { callback_query: { id: "q", from: {}, message: { chat: { id: 1 }, message_id: 1 }, data: "g:uz:nope:all:0" } });
 assert.equal(last().method, "sendMessage");
+
+// 8) Galereya: Katalog tugmasi rasmli kartani ochadi, ‹ › aylana bo'ylab varaqlaydi, rasmli xabar joyida almashadi
+calls.length = 0;
+await handleUpdate(env, { message: { chat: { id: 1 }, text: "/catalog", from: { language_code: "uz" } } });
+assert.equal(last().method, "sendPhoto");
+const nav = btns(last()).filter((b) => b.callback_data && /^v:uz:all:/.test(b.callback_data));
+assert.ok(nav.some((b) => b.callback_data === "v:uz:all:-1") && nav.some((b) => b.callback_data === "v:uz:all:1"));
+for (const b of btns(last())) if (b.callback_data) assert.ok(Buffer.byteLength(b.callback_data) <= 64, b.callback_data);
+calls.length = 0;
+await handleUpdate(env, { callback_query: { id: "q", from: {}, message: { chat: { id: 1 }, message_id: 5, photo: [{}] }, data: "v:uz:all:-1" } });
+assert.deepEqual(calls.map((c) => c.method), ["answerCallbackQuery", "editMessageMedia"]);
+assert.match(last().body.media.caption, new RegExp(games[games.length - 1].title.split(" ")[0]));
+// matnli xabardan galereyaga: eskisi o'chiriladi, yangisi yuboriladi
+calls.length = 0;
+await handleUpdate(env, { callback_query: { id: "q", from: {}, message: { chat: { id: 1 }, message_id: 6 }, data: "v:ru:racing:0" } });
+assert.deepEqual(calls.map((c) => c.method), ["answerCallbackQuery", "deleteMessage", "sendPhoto"]);
 
 console.log("Bot testlari: hammasi joyida");
