@@ -440,6 +440,30 @@
       border-color: rgba(255, 255, 255, 0.25);
     }
 
+    /* Mobil: asosiy menyuda bayroqlar, qidiruv va Telegram bir qatorda */
+    @media (max-width: 767px) {
+      .mobile-screen:has(#screenHub.active) .lang-bar {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        margin: 0;
+        gap: 6px;
+        height: 38px;
+      }
+      .mobile-screen:has(#screenHub.active) .lang-btn {
+        width: 28px;
+        height: 28px;
+        padding: 2px;
+        border-width: 1.5px;
+      }
+      .mobile-screen:has(#screenHub.active) .lang-btn.active {
+        box-shadow: 0 0 0 2px rgba(43, 142, 255, 0.28);
+        transform: none;
+      }
+      .mobile-screen:has(#screenHub.active) .hub-top { padding-left: 106px; }
+      .mobile-screen:has(#screenHub.active) .hub-tg { font-size: 11px; padding: 6px 9px; }
+    }
+
     .hub-heading {
       font-size: 22px;
       font-weight: 800;
@@ -1035,7 +1059,7 @@
               id="searchInput"
               class="search-pill-input"
               type="text"
-              placeholder="Call of Duty: Modern Warfare..."
+              placeholder="Call of Duty..."
               autocomplete="off"
             />
             <button id="clearSearchBtn" type="button" class="search-clear-btn" title="Clear">&times;</button>
@@ -1777,7 +1801,7 @@
         feat2Desc: "Без настройки",
         startBtn: "Начать",
         welcomeMeta: "Переход в главное меню и каталог игр",
-        searchPlaceholder: "Call of Duty: Modern Warfare...",
+        searchPlaceholder: "Call of Duty...",
         hubHeading: "Компьютерные игры",
         hubSub: "Выберите категорию или найдите нужную игру в каталоге",
         hubSubMobile: "Лучше играть на компьютере через сайт",
@@ -1800,7 +1824,7 @@
         feat2Desc: "Sozlamalarsiz",
         startBtn: "Boshlash",
         welcomeMeta: "Asosiy menyu va o‘yinlar katalogiga o‘tish",
-        searchPlaceholder: "Call of Duty: Modern Warfare...",
+        searchPlaceholder: "Call of Duty...",
         hubHeading: "Kompyuter o‘yinlari",
         hubSub: "Kategoriyani tanlang yoki katalogdan kerakli o‘yinni toping",
         hubSubMobile: "Iloji bo‘lsa kompyuterda sayt orqali o‘ynash kerak",
@@ -1823,7 +1847,7 @@
         feat2Desc: "Zero setup",
         startBtn: "Get Started",
         welcomeMeta: "Go to main menu and game catalog",
-        searchPlaceholder: "Call of Duty: Modern Warfare...",
+        searchPlaceholder: "Call of Duty...",
         hubHeading: "PC Games",
         hubSub: "Choose a category or find the game you want in the catalog",
         hubSubMobile: "Best played on a computer via the website",
