@@ -1525,17 +1525,15 @@
       }
     };
 
-    const WELCOME_GAMES = [
-      GAMES_DB.nfsu,
-      GAMES_DB.cs16,
-      GAMES_DB.pes13,
-      GAMES_DB.mk,
-      GAMES_DB.gta5,
-      GAMES_DB.tekken3,
-      GAMES_DB.codmw,
-      GAMES_DB.nfsmw,
-      GAMES_DB.fifa16
-    ];
+    // Welcome-ekrandagi 9 ta o'yin har safar tasodifiy tanlanadi
+    function pickWelcomeGames(count = 9) {
+      const pool = HUB_GAMES.filter((g) => g && g.img);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, count);
+    }
 
     const HUB_GAMES = [
       GAMES_DB.gta5,
@@ -1871,7 +1869,7 @@
       if (!gamesGrid) return;
       gamesGrid.innerHTML = "";
 
-      WELCOME_GAMES.forEach((game) => {
+      pickWelcomeGames().forEach((game) => {
         const card = document.createElement("div");
         card.className = "game-card" + (game.noWrap ? " no-wrap" : "");
         card.style.setProperty("--glow", game.glow);
