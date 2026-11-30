@@ -153,10 +153,49 @@
       z-index: 1;
     }
 
+    /* Boshlang'ich ekran: 3 qatorli, aylanib turuvchi o'yin rasmlari */
     .games-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+    }
+
+    .welcome-row {
+      overflow: hidden;
+    }
+
+    .welcome-track {
+      display: flex;
+      width: max-content;
+      animation: welcomeSlide var(--dur, 42s) linear infinite;
+      will-change: transform;
+    }
+
+    .welcome-row.rev .welcome-track {
+      animation-direction: reverse;
+    }
+
+    .welcome-row:hover .welcome-track {
+      animation-play-state: paused;
+    }
+
+    .welcome-track > .game-card {
+      width: 132px;
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+
+    .welcome-row .game-card:hover {
+      transform: none;
+    }
+
+    @keyframes welcomeSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-track { animation: none; }
     }
 
     .game-card {
@@ -717,12 +756,16 @@
       }
 
       .games-grid {
-        grid-template-columns: repeat(5, 1fr);
         gap: 14px;
       }
 
       .game-card {
         height: 142px;
+      }
+
+      .welcome-track > .game-card {
+        width: 196px;
+        margin-right: 14px;
       }
 
       .game-card span.game-title {
@@ -770,7 +813,7 @@
       /* Kirish ekrani: chapda matn va tugma, o'ngda plakatlar */
       #screenWelcome.active {
         display: grid;
-        grid-template-columns: minmax(380px, 5fr) 7fr;
+        grid-template-columns: minmax(380px, 5fr) minmax(0, 7fr);
         grid-template-rows: auto auto;
         column-gap: 56px;
         align-items: center;
@@ -779,8 +822,9 @@
       #screenWelcome .header { grid-column: 1; grid-row: 1; text-align: left; align-self: end; }
       #screenWelcome .title { font-size: 56px; line-height: 1.08; letter-spacing: -1.4px; }
       #screenWelcome .subtitle { font-size: 15px; padding: 8px 18px; margin-bottom: 18px; }
-      #screenWelcome .games-grid-wrapper { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-      #screenWelcome .games-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      #screenWelcome .games-grid-wrapper { grid-column: 2; grid-row: 1 / span 2; margin: 0; min-width: 0; }
+      #screenWelcome .games-grid { gap: 16px; }
+      #screenWelcome .welcome-track > .game-card { width: 224px; margin-right: 16px; }
       #screenWelcome .game-card { height: 210px; border-radius: 20px; padding: 0 14px 12px; }
       #screenWelcome .game-card span.game-title { font-size: 12.5px; }
       #screenWelcome .game-card:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(96,165,250,.7); }
@@ -1525,15 +1569,6 @@
       }
     };
 
-    // Welcome-ekrandagi 9 ta o'yin har safar tasodifiy tanlanadi
-    function pickWelcomeGames(count = 9) {
-      const pool = HUB_GAMES.filter((g) => g && g.img);
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      return pool.slice(0, count);
-    }
 
     const HUB_GAMES = [
       GAMES_DB.gta5,
@@ -1869,19 +1904,46 @@
       if (!gamesGrid) return;
       gamesGrid.innerHTML = "";
 
-      pickWelcomeGames().forEach((game) => {
-        const card = document.createElement("div");
-        card.className = "game-card" + (game.noWrap ? " no-wrap" : "");
-        card.style.setProperty("--glow", game.glow);
-        card.style.backgroundImage = game.img ? `url("${game.img}"), ${game.grad}` : game.grad;
+      // Rasmi bor o'yinlar har safar tasodifiy aralashtiriladi va 3 qatorga bo'linadi
+      const pool = HUB_GAMES.filter((g) => g && g.img);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
 
-        const label = document.createElement("span");
-        label.className = "game-title";
-        label.textContent = game.title;
+      const ROWS = 3;
+      const PER_ROW = 8;
+      const durations = [46, 38, 52];
 
-        card.appendChild(label);
-        gamesGrid.appendChild(card);
-      });
+      for (let r = 0; r < ROWS; r++) {
+        const games = pool.slice(r * PER_ROW, (r + 1) * PER_ROW);
+        if (!games.length) break;
+
+        const row = document.createElement("div");
+        row.className = "welcome-row" + (r % 2 === 1 ? " rev" : "");
+        row.style.setProperty("--dur", durations[r] + "s");
+
+        const track = document.createElement("div");
+        track.className = "welcome-track";
+
+        // Uzluksiz aylanish uchun ro'yxat ikki marta qo'yiladi
+        [...games, ...games].forEach((game) => {
+          const card = document.createElement("div");
+          card.className = "game-card" + (game.noWrap ? " no-wrap" : "");
+          card.style.setProperty("--glow", game.glow);
+          card.style.backgroundImage = game.img ? `url("${game.img}"), ${game.grad}` : game.grad;
+
+          const label = document.createElement("span");
+          label.className = "game-title";
+          label.textContent = game.title;
+
+          card.appendChild(label);
+          track.appendChild(card);
+        });
+
+        row.appendChild(track);
+        gamesGrid.appendChild(row);
+      }
     }
 
     function renderSpinningMarquee() {
