@@ -17,6 +17,7 @@ const T = {
     play: "▶️ O'ynash", pickCat: "Toifani tanlang:", page: "Sahifa",
     searchHint: "🔍 O'yin nomini yozing, masalan: <i>tekken</i>",
     notFound: "😕 Hech narsa topilmadi. Boshqa nom bilan urinib ko'ring.",
+    pad: "🎮 Joystik (geympad) bilan o'ynash qulayroq",
     found: "Topildi:", heavy: "⚡ Kuchli telefon kerak", pc: "💻 Kompyuterda yaxshiroq ishlaydi",
     thirdParty: "Havola uchinchi tomon saytiga olib boradi.",
     empty: "Katalog hozir yuklanmadi. Birozdan keyin qayta urinib ko'ring.",
@@ -28,6 +29,7 @@ const T = {
     play: "▶️ Играть", pickCat: "Выберите категорию:", page: "Страница",
     searchHint: "🔍 Напишите название игры, например: <i>tekken</i>",
     notFound: "😕 Ничего не найдено. Попробуйте другое название.",
+    pad: "🎮 Удобнее играть с джойстиком",
     found: "Найдено:", heavy: "⚡ Нужен мощный телефон", pc: "💻 Лучше играть на компьютере",
     thirdParty: "Ссылка ведёт на сторонний сайт.",
     empty: "Каталог сейчас не загрузился. Попробуйте чуть позже.",
@@ -39,6 +41,7 @@ const T = {
     play: "▶️ Play", pickCat: "Pick a category:", page: "Page",
     searchHint: "🔍 Type a game name, for example: <i>tekken</i>",
     notFound: "😕 Nothing found. Try another name.",
+    pad: "🎮 More comfortable with a gamepad",
     found: "Found:", heavy: "⚡ Needs a powerful phone", pc: "💻 Best played on a computer",
     thirdParty: "The link opens a third-party site.",
     empty: "The catalog did not load. Please try again shortly.",
@@ -110,7 +113,7 @@ function categoryScreen(l, games, cat, page) {
 function cardText(l, g) {
   const lines = [`<b>${esc(g.title)}</b>`, esc((g.tag && (g.tag[l] || g.tag.en)) || "")];
   if (g.heavy) lines.push("", T[l].heavy);
-  lines.push(T[l].pc);
+  lines.push(T[l].pc, T[l].pad);
   if (g.warn) lines.push("", `⚠️ ${esc(g.warn[l] || g.warn.en)}`);
   else lines.push("", `<i>${T[l].thirdParty}</i>`);
   return lines.join("\n");

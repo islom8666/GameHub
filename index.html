@@ -597,6 +597,36 @@
     .warn-actions button { flex: 1; padding: 12px; border-radius: 12px; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; }
     .warn-cancel { background: #1e293b; color: #e2e8f0; }
     .warn-ok { background: #facc15; color: #111827; }
+    .pad-tip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #dbeafe;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.22), rgba(124, 58, 237, 0.18));
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+    .pad-tip .pad-ico { width: 30px; height: 30px; flex-shrink: 0; color: #7dd3fc; }
+    .pad-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(125, 211, 252, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      white-space: nowrap;
+    }
+    .pad-badge .pad-ico { width: 12px; height: 12px; color: #7dd3fc; }
     .heavy-badge {
       display: inline-block;
       align-self: flex-start;
@@ -746,6 +776,8 @@
       .hub-top { max-width: 760px; margin: 0 auto 28px; }
       .hub-heading { font-size: 40px; letter-spacing: -1px; }
       .hub-sub { font-size: 16px; margin-bottom: 22px; }
+      .pad-tip { font-size: 15px; max-width: 760px; margin: 0 auto 22px; }
+      .pad-badge { font-size: 11px; padding: 2px 9px; margin-top: 6px; }
       .marquee-box { margin: 0 0 26px; border-radius: 20px; }
       .marquee-slide { width: 210px; height: 124px; }
       .chips-row { gap: 10px; margin-bottom: 22px; }
@@ -953,6 +985,7 @@
 
         <h2 id="tHubHeading" class="hub-heading">Компьютерные игры</h2>
         <p id="tHubSub" class="hub-sub">Выберите категорию или найдите нужную игру в каталоге</p>
+        <div class="pad-tip"><svg class="pad-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7h10a5.2 5.2 0 0 1 5 6.6l-.7 2.4a2.8 2.8 0 0 1-4.7 1.1l-1.9-2.2H9.3l-1.9 2.2A2.8 2.8 0 0 1 2.7 16l-.7-2.4A5.2 5.2 0 0 1 7 7z"/><path fill="#0b1020" d="M8.2 9.9v1.4H6.8v1.3h1.4V14h1.3v-1.4h1.4v-1.3H9.5V9.9z"/><circle cx="15.3" cy="10.6" r="1" fill="#0b1020"/><circle cx="17.7" cy="12.6" r="1" fill="#0b1020"/></svg><span id="tPadTip">По возможности играйте с джойстиком: так игры намного удобнее</span></div>
 
         <!-- "ГЛАВНОЕ МЕНЮ" TAGIDA AYLANIB TURADIGAN RASMLAR -->
         <div class="marquee-box" aria-hidden="true">
@@ -1160,6 +1193,18 @@
         grad: "linear-gradient(145deg, #7f1d1d, #0c0a09 75%)",
         img: "img/god-of-war.jpg"
       },
+      lotr: {
+        id: "lotr",
+        title: "The Lord of the Rings: The Return of the King",
+        cat: "action",
+        url: "https://bigpicture.playtab.fun/playing/the-lord-of-the-ring-trotk",
+        external: true,
+        heavy: true,
+        tag: { ru: "Экшен • Фэнтези", uz: "Ekshn • Fentezi", en: "Action • Fantasy" },
+        glow: "rgba(249, 115, 22, 0.5)",
+        grad: "linear-gradient(145deg, #9a3412, #0c0a09 75%)",
+        img: "img/lotr-rotk.jpg"
+      },
       mk: {
         id: "mk",
         title: "Mortal Kombat",
@@ -1309,6 +1354,7 @@
       GAMES_DB.bond007,
       GAMES_DB.nightfire,
       GAMES_DB.gow,
+      GAMES_DB.lotr,
       GAMES_DB.codmw,
       GAMES_DB.nfsmw,
       GAMES_DB.nfsc,
@@ -1341,6 +1387,7 @@
         hubHeading: "Компьютерные игры",
         hubSub: "Выберите категорию или найдите нужную игру в каталоге",
         hubSubMobile: "Лучше играть на компьютере через сайт",
+        padTip: "По возможности играйте с джойстиком: так игры намного удобнее",
         chipAll: "Все игры",
         chipRacing: "Гонки",
         chipAction: "Экшен / Шутер",
@@ -1362,6 +1409,7 @@
         hubHeading: "Kompyuter o‘yinlari",
         hubSub: "Kategoriyani tanlang yoki katalogdan kerakli o‘yinni toping",
         hubSubMobile: "Iloji bo‘lsa kompyuterda sayt orqali o‘ynash kerak",
+        padTip: "Imkon bo‘lsa joystik (geympad) bilan o‘ynang: o‘yinlar shunda ancha qulay",
         chipAll: "Barcha o‘yinlar",
         chipRacing: "Poygalar",
         chipAction: "Ekshn / Otishma",
@@ -1383,6 +1431,7 @@
         hubHeading: "PC Games",
         hubSub: "Choose a category or find the game you want in the catalog",
         hubSubMobile: "Best played on a computer via the website",
+        padTip: "Play with a gamepad if you can: the games feel much better",
         chipAll: "All games",
         chipRacing: "Racing",
         chipAction: "Action / Shooter",
@@ -1551,6 +1600,13 @@
     }
 
     // "Kuchli telefon kerak" belgisi matni (o'yin ob'ektida `heavy: true`)
+    const PAD_ICON = `<svg class="pad-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 7h10a5.2 5.2 0 0 1 5 6.6l-.7 2.4a2.8 2.8 0 0 1-4.7 1.1l-1.9-2.2H9.3l-1.9 2.2A2.8 2.8 0 0 1 2.7 16l-.7-2.4A5.2 5.2 0 0 1 7 7z"/><path fill="#0b1020" d="M8.2 9.9v1.4H6.8v1.3h1.4V14h1.3v-1.4h1.4v-1.3H9.5V9.9z"/><circle cx="15.3" cy="10.6" r="1" fill="#0b1020"/><circle cx="17.7" cy="12.6" r="1" fill="#0b1020"/></svg>`;
+    const PAD_LABEL = {
+      ru: "Лучше с джойстиком",
+      uz: "Joystik bilan qulay",
+      en: "Best with a gamepad"
+    };
+
     const HEAVY_LABEL = {
       ru: "⚡ Нужен мощный телефон",
       uz: "⚡ Kuchli telefon kerak",
@@ -1682,6 +1738,11 @@
         left.appendChild(titleEl);
         left.appendChild(tagEl);
 
+        const padEl = document.createElement("span");
+        padEl.className = "pad-badge";
+        padEl.innerHTML = PAD_ICON + "<span>" + (PAD_LABEL[lang] || PAD_LABEL.ru) + "</span>";
+        left.appendChild(padEl);
+
         if (game.heavy) {
           const heavyEl = document.createElement("span");
           heavyEl.className = "heavy-badge";
@@ -1728,6 +1789,7 @@
       document.getElementById("tWelcomeMeta").textContent = t.welcomeMeta;
       if (searchInput) searchInput.placeholder = t.searchPlaceholder;
       document.getElementById("tHubHeading").textContent = t.hubHeading;
+      document.getElementById("tPadTip").textContent = t.padTip;
       document.getElementById("tHubSub").textContent = window.matchMedia("(max-width: 767px)").matches ? t.hubSubMobile : t.hubSub;
       document.getElementById("tChipAll").textContent = t.chipAll;
       document.getElementById("tChipRacing").textContent = t.chipRacing;
