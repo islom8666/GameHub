@@ -48,6 +48,10 @@ jobs:
           printf '%s' "$BOT_TOKEN" | npx -y wrangler@4 secret put BOT_TOKEN
           printf '%s' "$WEBHOOK_SECRET" | npx -y wrangler@4 secret put WEBHOOK_SECRET
           URL=$(grep -o 'https://[A-Za-z0-9.-]*workers.dev' deploy.log | head -1)
+          if [ -z "$URL" ]; then
+            # Kod o'zgarmagan bo'lsa wrangler manzilni chiqarmaydi: avval o'rnatilgan webhook manzilini olamiz
+            URL=$(curl -sS "https://api.telegram.org/bot${BOT_TOKEN}/getWebhookInfo" | grep -o '"url":"[^"]*"' | head -1 | sed 's/"url":"//; s/"$//')
+          fi
           echo "Worker: $URL"
           test -n "$URL"
           curl -sS "https://api.telegram.org/bot${BOT_TOKEN}/setWebhook" \
