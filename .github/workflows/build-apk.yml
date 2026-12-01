@@ -1,4 +1,4 @@
-﻿name: Build GameHub APK
+name: Build GameHub APK
 
 on:
   push:
@@ -40,14 +40,43 @@ jobs:
       - name: Proguard moslashtirish (flutter_inappwebview_android)
         run: sed -i "s/getDefaultProguardFile('proguard-android.txt')/getDefaultProguardFile('proguard-android-optimize.txt')/g" /home/runner/.pub-cache/hosted/pub.dev/flutter_inappwebview_android-*/android/build.gradle
 
+      - name: Imzo kalitini tayyorlash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Release imzosi ishlatiladi"
+          else
+            echo "KEYSTORE_BASE64 yo'q: test (debug) imzosi ishlatiladi"
+          fi
+
       - name: APK yig'ish (Release)
-        run: flutter build apk --release
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: flutter build apk --release --build-number=${{ github.run_number }}
+
+      - name: Play Market uchun AAB yig'ish
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
 
       - name: Tayyor APK ni saqlash
         uses: actions/upload-artifact@v4
         with:
           name: GameHub-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Tayyor AAB ni saqlash (Play Market)
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameHub-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
 
       - name: GitHub Releases ga joylash
         uses: softprops/action-gh-release@v2

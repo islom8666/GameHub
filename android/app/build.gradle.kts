@@ -4,6 +4,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Imzo kaliti GitHub Actions orqali yoki android/key.properties fayli orqali beriladi.
+// Kalit berilmasa, test (debug) imzosi ishlatiladi va yig'ish baribir ishlaydi.
+val keystoreFile: String? = System.getenv("KEYSTORE_PATH")
+val hasReleaseKey = keystoreFile != null && file(keystoreFile).exists()
+
 android {
     namespace = "com.example.gamehub"
     compileSdk = flutter.compileSdkVersion
@@ -15,8 +20,9 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.gamehub"
+        // Play Market identifikatori: bir marta tanlanadi va keyin hech qachon o'zgarmaydi.
+        // (namespace = kod paketi, u Play Market identifikatoriga bog'liq emas.)
+        applicationId = "uz.topgamehub.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -29,11 +35,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(keystoreFile!!)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release")
+                            else signingConfigs.getByName("debug")
         }
     }
 }
