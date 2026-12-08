@@ -707,6 +707,19 @@
       white-space: nowrap;
     }
     .pad-badge .pad-ico { width: 12px; height: 12px; color: #7dd3fc; }
+    .gfx-badge {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #f0abfc;
+      background: rgba(217, 70, 239, 0.14);
+      border: 1px solid rgba(217, 70, 239, 0.4);
+      white-space: nowrap;
+    }
     .heavy-badge {
       display: inline-block;
       align-self: flex-start;
@@ -1136,6 +1149,7 @@
       },
       gta5: {
         id: "gta5",
+        gfx: true,
         title: "Grand Theft Auto V",
         cat: "action",
         url: "https://v2.fiveplay.lol/launcher.html",
@@ -1154,6 +1168,7 @@
       },
       rdr: {
         id: "rdr",
+        gfx: true,
         title: "Red Dead Redemption",
         cat: "action",
         url: "https://bigpicture.playtab.fun/playing/red-dead-redemption",
@@ -1190,6 +1205,7 @@
       },
       skyrim: {
         id: "skyrim",
+        gfx: true,
         title: "The Elder Scrolls V: Skyrim",
         cat: "action",
         url: "https://bigpicture.playtab.fun/playing/skyrim",
@@ -1238,6 +1254,7 @@
       },
       gtaonline: {
         id: "gtaonline",
+        gfx: true,
         title: "Grand Theft Auto V Online",
         cat: "action",
         url: "https://bigpicture.playtab.fun/playing/gta-online",
@@ -1262,6 +1279,7 @@
       },
       codmw: {
         id: "codmw",
+        gfx: true,
         title: "Call of Duty: Modern Warfare 2",
         cat: "action",
         url: "https://www.inxanitylabs.com/games/modern-warfare-2",
@@ -1556,6 +1574,7 @@
       },
       wwe2k14: {
         id: "wwe2k14",
+        gfx: true,
         title: "WWE 2K14",
         cat: "action",
         url: "https://wwe2k14.gamingretro.online",
@@ -1568,6 +1587,7 @@
       },
       fh2: {
         id: "fh2",
+        gfx: true,
         title: "Forza Horizon 2",
         cat: "racing",
         url: "https://forzahorizon2.gamingretro.online/",
@@ -1592,6 +1612,7 @@
       },
       tekken6: {
         id: "tekken6",
+        gfx: true,
         title: "Tekken 6",
         cat: "action",
         url: "https://tekken6.gamingretro.online/",
@@ -1821,6 +1842,7 @@
       },
       fifawc14: {
         id: "fifawc14",
+        gfx: true,
         title: "FIFA World Cup Brazil 2014",
         cat: "sport",
         url: "https://fifa14wc.gamingretro.online/",
@@ -2174,6 +2196,11 @@
       en: "Best with a gamepad"
     };
 
+    const GFX_LABEL = {
+      ru: "✨ Топ графика",
+      uz: "✨ Zo'r grafika",
+      en: "✨ Top graphics"
+    };
     const HEAVY_LABEL = {
       ru: "⚡ Нужен мощный телефон",
       uz: "⚡ Kuchli telefon kerak",
@@ -2336,6 +2363,13 @@
         padEl.className = "pad-badge";
         padEl.innerHTML = PAD_ICON + "<span>" + (PAD_LABEL[lang] || PAD_LABEL.ru) + "</span>";
         left.appendChild(padEl);
+
+        if (game.gfx) {
+          const gfxEl = document.createElement("span");
+          gfxEl.className = "gfx-badge";
+          gfxEl.textContent = GFX_LABEL[lang] || GFX_LABEL.ru;
+          left.appendChild(gfxEl);
+        }
 
         if (game.heavy) {
           const heavyEl = document.createElement("span");

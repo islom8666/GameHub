@@ -31,6 +31,7 @@ const games = order
     url: g.url,
     img: abs(g.img),
     heavy: !!g.heavy,
+    gfx: !!g.gfx,
     tag: g.tag,
     ...(g.warn ? { warn: g.warn } : {})
   }));
