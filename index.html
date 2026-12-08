@@ -1095,6 +1095,7 @@
 
         <div class="chips-row">
           <button type="button" class="chip active" data-filter="all" id="tChipAll">Все игры</button>
+          <button type="button" class="chip" data-filter="gfx" id="tChipGfx">✨ Топ графика</button>
           <button type="button" class="chip" data-filter="racing" id="tChipRacing">Гонки</button>
           <button type="button" class="chip" data-filter="action" id="tChipAction">Экшен / Шутер</button>
           <button type="button" class="chip" data-filter="sport" id="tChipSport">Спорт / Файтинг</button>
@@ -1984,6 +1985,7 @@
         chipRacing: "Гонки",
         chipAction: "Экшен / Шутер",
         chipSport: "Спорт / Файтинг",
+        chipGfx: "✨ Топ графика",
         play: "Играть",
         notFound: "По вашему запросу игры не найдены"
       },
@@ -2007,6 +2009,7 @@
         chipRacing: "Poygalar",
         chipAction: "Ekshn / Otishma",
         chipSport: "Sport / Jangari",
+        chipGfx: "✨ Zo'r grafika",
         play: "Play",
         notFound: "Qidiruv bo‘yicha o‘yin topilmadi"
       },
@@ -2030,6 +2033,7 @@
         chipRacing: "Racing",
         chipAction: "Action / Shooter",
         chipSport: "Sports / Fighting",
+        chipGfx: "✨ Top graphics",
         play: "Play",
         notFound: "No games found for your search"
       }
@@ -2326,7 +2330,7 @@
 
       const normalizedQuery = (query || "").trim().toLowerCase();
       const filteredGames = HUB_GAMES.filter((game) => {
-        const matchesCat = filter === "all" || game.cat === filter;
+        const matchesCat = filter === "all" || (filter === "gfx" ? !!game.gfx : game.cat === filter);
         const matchesQuery = !normalizedQuery || game.title.toLowerCase().includes(normalizedQuery);
         return matchesCat && matchesQuery;
       });
@@ -2429,6 +2433,7 @@
       document.getElementById("tChipRacing").textContent = t.chipRacing;
       document.getElementById("tChipAction").textContent = t.chipAction;
       document.getElementById("tChipSport").textContent = t.chipSport;
+      document.getElementById("tChipGfx").textContent = t.chipGfx;
 
       langButtons.forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
